@@ -5,6 +5,8 @@
 **Turn a phone, an everyday mirror, and the front camera into a working optical computer.**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20729632.svg)](https://doi.org/10.5281/zenodo.20729632)
+[![CI](https://github.com/infosave2007/svetoch/actions/workflows/ci.yml/badge.svg)](https://github.com/infosave2007/svetoch/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/svetoch.svg)](https://pypi.org/project/svetoch/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 🇷🇺 [Русская версия](README.ru.md) · 📖 [Setup guide](docs/SETUP.md) · 🧪 [All 101 experiments](docs/EXPERIMENTS.md) · 📄 [Papers](papers/README.md) · 🗺️ [Roadmap](docs/ROADMAP.md)
@@ -73,7 +75,18 @@ Experiments are **auto‑discovered**: the server scans `app/stages/<category>/s
 
 > Full details, troubleshooting, and tuning are in the **[Setup guide](docs/SETUP.md)**.
 
-**Requirements:** Python 3.8+, OpenSSL (for the self‑signed certificate), a phone and a computer on the **same Wi‑Fi network**, and a small mirror.
+**Requirements:** Python 3.9+, OpenSSL (for the self‑signed certificate), a phone and a computer on the **same Wi‑Fi network**, and a small mirror.
+
+### Option 1 — Install from PyPI (recommended)
+
+```bash
+pip install svetoch
+svetoch serve            # starts HTTPS server on port 8443
+svetoch list             # browse all bundled optical experiments
+svetoch sim stage1       # pure-software NumPy optical channel validation
+```
+
+### Option 2 — From source (`git clone`)
 
 ```bash
 git clone https://github.com/infosave2007/svetoch.git

@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "svetoch"
+version = "0.1.0"
+description = "Optical neural computation on a commodity smartphone: OLED screen + mirror + front camera (100+ experiments + NumPy simulations)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "COMMERCIAL-LICENSE.md"]
+authors = [
+  { name = "Oleg Yuryevich Kirichenko" },
+]
+keywords = [
+  "optical-computing",
+  "photonic-neural-networks",
+  "analog-computing",
+  "oled",
+  "talbot-effect",
+  "interferometry",
+  "quantum-optics",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.21",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "build>=1.0",
+  "twine>=4.0",
+]
+
+[project.scripts]
+svetoch = "svetoch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/infosave2007/svetoch"
+Repository = "https://github.com/infosave2007/svetoch"
+Issues = "https://github.com/infosave2007/svetoch/issues"
+Documentation = "https://github.com/infosave2007/svetoch/blob/master/docs/SETUP.md"
+Paper = "https://doi.org/10.5281/zenodo.20729632"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/svetoch"]
+exclude = [
+  "app/cert.pem",
+  "app/key.pem",
+  "app/server.log",
+  "**/__pycache__",
+  "**/*.pyc",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"app" = "svetoch/_app"
+"simulation" = "svetoch/_simulation"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/svetoch",
+  "app",
+  "simulation",
+  "tests",
+  "pyproject.toml",
+  "README.md",
+  "README.ru.md",
+  "LICENSE",
+  "NOTICE",
+  "COMMERCIAL-LICENSE.md",
+  "CHANGELOG.md",
+]
+exclude = [
+  "app/cert.pem",
+  "app/key.pem",
+  "app/server.log",
+  "papers",
+  "logs",
+  "**/__pycache__",
+  "**/*.pyc",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
