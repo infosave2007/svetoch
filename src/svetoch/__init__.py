@@ -10,7 +10,7 @@ from .paths import get_app_dir, get_default_data_dir, get_simulation_dir
 from .server import create_initial_state, create_server, generate_cert, run_server
 from .sim import SIMULATIONS, load_simulation, run_simulation
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",

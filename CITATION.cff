@@ -9,9 +9,8 @@ authors:
 repository-code: "https://github.com/infosave2007/svetoch"
 url: "https://pypi.org/project/svetoch/"
 license: Apache-2.0
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-09"
-doi: "10.5281/zenodo.20729632"
 preferred-citation:
   type: article
   title: "Computing in Light on a Commodity Smartphone: An Optical Neural Computer from an OLED, a Mirror, and a Front Camera"
